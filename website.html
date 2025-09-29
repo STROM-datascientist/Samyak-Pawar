@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Simple Shop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+   
+    <style>
+        body {
+            background-image: url(https://png.pngtree.com/background/20210710/original/pngtree-shopping-mall-supermarket-selection-merchandise-poster-background-material-picture-image_1048684.jpg);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            color: rgb(95, 84, 84);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background-color: rgb(239, 235, 235);
+            padding: 20px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            text-decoration: none;
+            color: rgb(51, 51, 51)
+        }
+
+        .nav-links a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: rgb(55, 50, 50)
+        }
+       
+        .nav-links a:hover {
+            color: rgb(0, 64, 255);
+        }
+
+        .hero {
+            background-color: rgb(106, 165, 253);
+            padding: 60px 20px;
+            text-align: center;
+            margin-top: 30px;
+            border-radius: 10px;
+        }
+
+        .hero h1 {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .hero-button {
+            background-color: rgb(38, 73, 247);
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+       
+        .hero-button:hover {
+            background-color: rgb(5, 69, 218);
+        }
+       
+        #products {
+            padding: 40px 0;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 30px;
+        }
+       
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .product-card {
+            background-color: rgb(240, 226, 226);
+            border: 1px solid rgb(240, 226, 226);
+            border-radius: 8px;
+            text-align: center;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .product-card img {
+            max-width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        .product-card h3 {
+            margin: 10px 0;
+        }
+       
+        .product-card p {
+            color: rgb(113, 110, 110);
+        }
+
+        .add-to-cart-btn {
+            background-color: green;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 10px;
+            width: 100%;
+        }
+       
+        .add-to-cart-btn:hover {
+            background-color: green;
+        }
+       
+        footer {
+            background-color: rgb(44, 50, 65);
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 1024px) {
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+       
+        @media (max-width: 768px) {
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+            .nav-links {
+                display: none;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">MySimpleShop</a>
+                <div class="nav-links">
+                    <a href="#home">Home</a>
+                    <a href="#products">Products</a>
+                    <a href="#">About</a>
+                    <a href="#">Contact</a>
+                </div>
+                <div id="cart-info">Cart: <span id="cart-count">0</span> items</div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+       
+        <section id="home" class="hero">
+            <h1>Welcome to Our Store!</h1>
+            <p>Find the best products at the best prices.</p>
+            <a href="#products" class="hero-button">Shop Now</a>
+        </section>
+
+        <section id="products">
+            <h2>Our Products</h2>
+            <div class="product-grid">
+               
+                <div class="product-card">
+                    <img src="https://images.rawpixel.com/image_800/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDI0LTAzL3Jhd3BpeGVsb2ZmaWNlOF9waG90b2dyYXBoeV9vZl9hX3JlYWxpc3RpY19vZl93aGl0ZV9vdmVyc2l6ZV90c19jNmFhNmQ0NS1mYjYwLTRjMGEtYTdhMi01ODU0ZWUzZGRlODEtcm03NTUtMDEtbW9ja3VwXzIuanBn.jpg">
+                    <h3>Classic White Tee</h3>
+                    <p class="price">$25.00</p>
+                    <button class="add-to-cart-btn">Add to Cart</button>
+                </div>
+               
+                <div class="product-card">
+                    <img src="https://media.istockphoto.com/id/1132154377/photo/jeans.jpg?s=612x612&w=0&k=20&c=T3K1_PdlZxXILKFvGkTmPiIf5M2EdIxkqa79AJT_w0Y=">
+                    <h3>Modern Denim Jeans</h3>
+                    <p class="price">$75.00</p>
+                    <button class="add-to-cart-btn">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://m.media-amazon.com/images/I/81suCSVV5YL._UY1100_.jpg">
+                    <h3>Leather Biker Jacket</h3>
+                    <p class="price">$150.00</p>
+                    <button class="add-to-cart-btn">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://assets.myntassets.com/w_412,q_30,dpr_3,fl_progressive,f_webp/assets/images/30200276/2025/7/11/cd3f4e69-acfb-41aa-b1f0-ef1f2c7f46181752245073021-Try-Me-Men-Casual-Comfortable-Sneakers-9441752245072479-1.jpg">
+                    <h3>Comfortable Sneakers</h3>
+                    <p class="price">$90.00</p>
+                    <button class="add-to-cart-btn">Add to Cart</button>
+                </div>
+               
+            </div>
+        </section>
+
+    </main>
+   
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 MySimpleShop. All Rights Reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
